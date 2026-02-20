@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GovRegisto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #dbeafe; 
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2e3b8e; 
+            font-size: 28px;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #6a82cf; 
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid white;
+            border-radius: 8px;
+            background-color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4f70ff;
+        }
+
+        #error-message {
+            color: #ef4444;
+            font-size: 12px;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .btn-entrar {
+            width: 100%;
+            background-color: #4f70ff; 
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-entrar:hover {
+            background-color: #3b5bdb;
+        }
+
+        .links {
+            margin-top: 20px;
+        }
+
+        .links a {
+            display: block;
+            color: #7991e8;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Bem-Vindo<br>A GovRegisto</h1>
+
+        <p id="error-message">E-mail inválido. Deve conter @ e terminar em .com</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="Escreva o seu Email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Palavra-passe</label>
+                <input type="password" id="password" placeholder="Escreva a tua senha" required>
+            </div>
+
+            <button type="submit" class="btn-entrar">Entrar</button>
+        </form>
+
+        <div class="links">
+            <a href="es.html">Esqueceu?</a>
+            <a href="conta.html">Criar Conta</a>
+        </div>
+    </div>
+<script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const emailInput = document.querySelector('input[type="email"]');
+        const email = emailInput.value;
+        
+        // Regex que valida o @ e o final .com
+        const emailRegex = /^[^\s@]+@[^\s@]+\.com$/;
+
+        if (!emailRegex.test(email)) {
+            alert("Por favor, insira um e-mail válido que termine em .com");
+            emailInput.focus();
+            return;
+        }
+
+        // Se passar na validação, redireciona
+        window.location.href = "p1.html";
+    });
+    </script>
+</script>
+</body>
+</html>
